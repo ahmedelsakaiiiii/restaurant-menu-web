@@ -95,7 +95,7 @@ header .content {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 75%; /* Add exmple of greeen background */
+  height: 75%;
 }
 
 header::before {
@@ -177,6 +177,7 @@ header * {
   margin-top: 2rem;
 }
 /* About End */
+
 /* Offers Section start */
 #offers {
   height: 80vh;
@@ -225,8 +226,8 @@ header * {
   font-size: 18px;
   margin-left: 5px;
 }
-
 /* Offers Section end */
+
 /* Menu Section Start */
 #menu {
   background: #f4f2ed;
@@ -236,6 +237,7 @@ header * {
 #menu .title h2 {
   color: #383848;
 }
+
 #menu .title p {
   color: #9a9a9a;
   font-weight: 500;
@@ -283,8 +285,8 @@ header * {
   border: none;
   margin-top: 30px;
 }
-
 /* Menu Section End */
+
 /* Daytime section Start */
 #daytime {
   background: url("./daytime_bg.jpeg") center center/cover fixed no-repeat;
@@ -314,6 +316,7 @@ header * {
   background: url("./offer-background.jpg") center center/cover;
   padding: 8rem 0 6rem;
 }
+
 #gallery h2 {
   font-size: 40px;
   color: #fff;
@@ -340,6 +343,7 @@ header * {
   opacity: 1;
 }
 /* Gallery section end */
+
 /* Contact Section start */
 #contact {
   background: #f4f2ed;
@@ -415,6 +419,7 @@ textarea:focus {
 form button {
   color: #fff;
 }
+
 #toast {
   position: fixed;
   bottom: 30px;
@@ -431,8 +436,8 @@ form button {
 #toast.show {
   opacity: 1;
 }
-
 /* Contact Section End */
+
 /* Footer Start */
 #footer {
   background-color: #383848;
@@ -490,63 +495,63 @@ form button {
   #contact .contact-content {
     flex-direction: column;
   }
+}
 
-  /* Mobile Devices */
-  @media (max-width: 600px) {
-    #navbar {
-      flex-direction: column;
-    }
+/* Mobile Devices */
+@media (max-width: 600px) {
+  #navbar {
+    flex-direction: column;
+  }
 
-    #navbar img {
-      margin-bottom: 20px;
-    }
+  #navbar img {
+    margin-bottom: 20px;
+  }
 
-    header .content h1 {
-      font-size: 18px;
-    }
+  header .content h1 {
+    font-size: 18px;
+  }
 
-    header .content p {
-      font-size: 14px;
-    }
+  header .content p {
+    font-size: 14px;
+  }
 
-    #about .about-content {
-      flex-direction: column;
-    }
+  #about .about-content {
+    flex-direction: column;
+  }
 
-    #about .about-content a {
-      margin: 2rem 0;
-    }
+  #about .about-content a {
+    margin: 2rem 0;
+  }
 
-    #about img {
-      display: none;
-    }
+  #about img {
+    display: none;
+  }
 
-    #offers {
-      height: auto;
-      padding: 30px 10px;
-    }
+  #offers {
+    height: auto;
+    padding: 30px 10px;
+  }
 
-    #offers .offers-items {
-      flex-direction: column;
-    }
+  #offers .offers-items {
+    flex-direction: column;
+  }
 
-    #menu .menu-items .menu-item {
-      margin: 20px 10px;
-    }
+  #menu .menu-items .menu-item {
+    margin: 20px 10px;
+  }
 
-    #daytime .daytime-items {
-      display: block;
-      height: auto;
-      padding: 30px 0;
-    }
+  #daytime .daytime-items {
+    display: block;
+    height: auto;
+    padding: 30px 0;
+  }
 
-    #daytime .daytime-items .daytime-item {
-      margin-top: 20px;
-    }
+  #daytime .daytime-items .daytime-item {
+    margin-top: 20px;
+  }
 
-    #contact .contact-info,
-    form {
-      width: 80%;
-    }
+  #contact .contact-info,
+  form {
+    width: 80%;
   }
 }
