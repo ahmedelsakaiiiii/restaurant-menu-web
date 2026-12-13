@@ -2,6 +2,8 @@ const form = document.querySelector("form");
 const toast = document.getElementById("toast");
 
 function showToast(message, color = "#383848") {
+  if (!toast) return;
+
   toast.textContent = message;
   toast.style.background = color;
   toast.classList.add("show");
@@ -11,35 +13,49 @@ function showToast(message, color = "#383848") {
   }, 3000);
 }
 
-form.addEventListener("submit", function(e) {
-  e.preventDefault();
+if (form) {
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
 
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const subject = document.getElementById("subject").value.trim();
-  const message = document.getElementById("message").value.trim();
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const subjectInput = document.getElementById("subject");
+    const messageInput = document.getElementById("message");
 
-  if (!name || !email || !message) {
-    showToast("❌ من فضلك املا البيانات المطلوبة", "red");
-    return;
-  }
+    const name = nameInput ? nameInput.value.trim() : "";
+    const email = emailInput ? emailInput.value.trim() : "";
+    const subject = subjectInput ? subjectInput.value.trim() : "";
+    const message = messageInput ? messageInput.value.trim() : "";
 
-  const phone = "201012185204";
+    if (!name || !email || !message) {
+      showToast("❌ من فضلك املا البيانات المطلوبة", "red");
+      return;
+    }
 
-  const text = 
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      showToast("❌ من فضلك أدخل بريدًا إلكترونيًا صحيحًا", "red");
+      return;
+    }
+
+    const phone = "201012185204";
+    const finalSubject = subject || "بدون عنوان";
+
+    const text =
 `🔥 طلب جديد من الموقع
 
 👤 الاسم: ${name}
 📧 الإيميل: ${email}
-📌 الموضوع: ${subject}
+📌 الموضوع: ${finalSubject}
 💬 الرسالة: ${message}`;
 
-  const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 
-  showToast("📲 جاري فتح واتساب...", "#ffae00");
+    showToast("📲 جاري فتح واتساب...", "#ffae00");
 
-setTimeout(() => {
-  window.location.href = url;
-  form.reset();
-}, 1000);
-});
+    setTimeout(() => {
+      form.reset();
+      window.location.href = url;
+    }, 1000);
+  });
+}
